@@ -44,6 +44,41 @@ nav a{margin-left:9px;font-size:11px}
 .hero{padding:85px 7%;min-height:75vh}
 section{padding:65px 7%}
 }
+
+/* NASSAR INFINITY PREMIUM UPGRADE */
+html { scroll-behavior:smooth; }
+body { overflow-x:hidden; }
+.hero {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#06152f,#0756a8,#071b3b);
+}
+.hero::before {
+  content:"∞";
+  position:absolute;
+  font-size:420px;
+  color:rgba(255,255,255,.045);
+  right:-70px;
+  top:0;
+  animation:infinityFloat 8s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes infinityFloat {
+  0%,100% {transform:translateY(0) rotate(-8deg);}
+  50% {transform:translateY(-25px) rotate(8deg);}
+}
+section { scroll-margin-top:90px; }
+.btn {
+  transition:all .3s ease;
+  border-radius:30px;
+}
+.btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 10px 25px rgba(0,100,255,.3);
+}
+nav a { transition:color .3s ease; }
+nav a:hover { color:#55b5ff; }
+
 </style>
 </head>
 
