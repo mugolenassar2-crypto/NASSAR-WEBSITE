@@ -177,7 +177,19 @@ I am Nassar Mugoya, a nursing graduate with a passion for healthcare, continuous
 </select><br><br>
 <label>Your message</label><br>
 <textarea id="cmessage" required placeholder="Write your request"></textarea><br><br>
-<button class="btn" type="submit">Send Consultation Request</button>
+
+<div class="card" style="margin:20px 0;padding:20px;border:2px solid #168bff">
+<h3>Consultation Fee</h3>
+<h2 style="color:#168bff">UGX 3,000</h2>
+<p>Pay using Airtel Money:</p>
+<h3>0704994469</h3>
+<p>Enter the payment transaction ID below after paying.</p>
+<label>Payment Transaction ID</label><br>
+<input id="paymentRef" required placeholder="Enter Airtel Money transaction ID">
+<p style="font-size:13px">Your payment will be checked before your consultation is confirmed.</p>
+</div>
+
+<button class="btn" type="submit">Submit Paid Consultation Request</button>
 </form>
 </section>
 
@@ -188,7 +200,8 @@ function sendConsultation(e) {
  const phone=document.getElementById('cphone').value;
  const type=document.getElementById('ctype').value;
  const message=document.getElementById('cmessage').value;
- const text="Consultation Request%0AName: "+encodeURIComponent(name)+"%0APhone: "+encodeURIComponent(phone)+"%0AType: "+encodeURIComponent(type)+"%0AMessage: "+encodeURIComponent(message);
+ const paymentRef=document.getElementById('paymentRef').value;
+ const text="Consultation Request%0AName: "+encodeURIComponent(name)+"%0APhone: "+encodeURIComponent(phone)+"%0AType: "+encodeURIComponent(type)+"%0AMessage: "+encodeURIComponent(message)+"%0APayment Reference: "+encodeURIComponent(paymentRef);
  window.open("https://wa.me/256704994469?text="+text,"_blank");
 }
 </script>
